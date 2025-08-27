@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name ="description" content="Demonstration some basic HTML,form elements">
+    <meta name ="keywords" content="HTML, Form, tags">
+    <meta name ="author" content="A Lecturer">
+    <title> Lecture 2 - HTML Form</title>
+
+</head>
+<body>
+    <h1>A Sample Form</h1>
+    <hr>
+
+    <h2>Survey Form</h2>
+    <form method="post" action="https://mercury.swin.edu.au/it000000/formtest.php">
+        <fieldset>
+            <legend>Personal Details</legend>
+            <p>
+                <label for="fname">First Name</label>
+                <input type="text" name="fname" id="fname" maxlength="100000000000000000" size="20" required>
+            </p>
+
+            <p>Gender:<br>
+            <!-- technique 1 to associate label and input: use for atribute -->
+             <label for="male">Male </label>
+             <input type="radio" name="gender" id="male" value="M" checked>
+
+              <label for="female">Female </label>
+             <input type="radio" name="gender" id="female" value="f" checked>
+
+             <!-- technique 2 to associate label and input: nest input inside label -->
+              <label>Other <input type="radio" name="gender" value="O"></label>
+            </p>
+        </fieldset>
+        <br>
+        <p> Things you like about the seminar<br> <!-- checkbox name method 1: use the same name -->
+            <label for="loc">location</label>
+            <input type="checkbox" name="things[]" id="loc" value="location">
+
+            <label for="fod">Food</label>
+            <input type="checkbox" name="things[]" id="fod" value="food">
+
+            <label for="spe">Speaker</label>
+            <input type="checkbox" name="things[]" checked id="spe" value="speaker">
+        </p>
+
+        <p>
+            <label for="rk">how would you like to rank the seminar?</label><br>
+            <select name="rank" id="rk">
+                <option value="3"selected>Excellent</option>
+                <option value="2">Normal</option>
+                <option value="1">Very bad</option>
+            </select>
+        </p>
+
+        <p><label>Comments
+            <br />
+            <textarea name="comments" rows="100" cols="1000">
+                Enter comments here.
+            </textarea>
+        </label></p>
+        <input type="submit" value="Submit Now">
+    </form>
+</body>
+</html>
